@@ -1,0 +1,287 @@
+<!doctype html> 
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Исторический комикс — Бухарский эмират и Хивинское ханство (XIX–нач. XX вв.)</title>
+  <meta name="description" content="Бухарский эмират и Хивинское ханство во второй половине XIX – начале XX вв.: социально-политическое устройство, налоги, ремёсла, торговля, железная дорога и образование — в формате комикса." />
+  <style>
+    :root{
+      --bg:#0f1b2b; --card:#13243a; --text:#eaf0f8; --muted:#b7c3d6; --gold:#d4af37; --axis:rgba(255,255,255,.28);
+      --shadow:0 12px 36px rgba(0,0,0,.38);
+      --gap:24px; --radius:18px;
+      --bubble:#101a29; --bubble-hero:#182b45; --bubble-narr:#0e2338; --bubble-text:#eaf0f8;
+      --per-view:2;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;overflow:hidden}
+    img{max-width:100%;display:block}
+    a{color:var(--gold)}
+    main{overflow:hidden}
+    .strip{display:grid;grid-auto-flow:column;gap:var(--gap);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:16px var(--gap);height:100svh}
+    .strip{grid-auto-columns:calc((100vw - var(--gap) * (var(--per-view) + 1)) / var(--per-view))}
+    .strip::-webkit-scrollbar{height:10px}
+    .strip::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:999px}
+    .strip{mask-image:linear-gradient(90deg, transparent 0, rgba(0,0,0,.85) 24px, #000 calc(100% - 24px), transparent 100%)}
+
+    section.panel{position:relative;height:calc(100svh - 48px);scroll-snap-align:start;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+    .panel .card{background:var(--card);border:1px solid var(--axis);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;position:relative;opacity:0;transform:translateY(18px) scale(.98);height:100%}
+    .panel.inview .card{animation:floatIn .7s cubic-bezier(.2,.8,.2,1) both}
+    .panel.inview .card:nth-child(1){ animation-delay: 0.05s; }
+    .panel.inview .card:nth-child(2){ animation-delay: 0.15s; }
+    .panel.full{ grid-template-columns: 1fr; }
+
+    .media{position:relative;height:100%;min-height:0;display:grid;place-items:center;background:linear-gradient(135deg,#0e1d31,#122845)}
+    .media img{object-fit:cover;width:100%;height:100%;transform:scale(1.02);transition:transform 12s ease}
+    .panel.inview .media img{transform:scale(1.07)}
+    .caption{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,.35);backdrop-filter:blur(2px);padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);font-size:.9rem;color:#d9e6ff}
+
+    .bubble{--c:var(--bubble);position:absolute;max-width:min(520px,80%);background:var(--c);color:var(--bubble-text);padding:14px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+    .bubble.hero{--c:var(--bubble-hero)}
+    .bubble.narr{--c:var(--bubble-narr);font-style:italic}
+    .bubble h4{margin:0 0 6px 0;font-size:.95rem;color:#ffd772;font-weight:700}
+    .bubble.small{font-size:.95rem;padding:10px 12px}
+    .bubble:before{content:"";position:absolute;width:0;height:0;border:10px solid transparent}
+    .left:before{left:-18px;top:18px;border-right-color:var(--c)}
+    .right:before{right:-18px;top:18px;border-left-color:var(--c)}
+    .top:before{top:-18px;left:24px;border-bottom-color:var(--c)}
+    .bottom:before{bottom:-18px;left:24px;border-top-color:var(--c)}
+    .bubble.once{opacity:0;transform:translateY(10px) scale(.92)}
+    .panel.inview .bubble.once{animation:pop .5s ease forwards}
+
+    @keyframes floatIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes pop{0%{opacity:0;transform:translateY(10px) scale(.92)}60%{opacity:1;transform:translateY(0) scale(1.02)}100%{transform:translateY(0) scale(1)}}
+
+    .toolbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:10px;align-items:center;background:rgba(10,20,30,.55);backdrop-filter:blur(6px) saturate(120%);border:1px solid rgba(255,255,255,.08);padding:8px 12px;border-radius:14px;box-shadow:var(--shadow)}
+    .btn{background:linear-gradient(180deg,#213750,#12243e);color:var(--text);border:1px solid var(--axis);padding:10px 14px;border-radius:12px;cursor:pointer;user-select:none;box-shadow:var(--shadow);font-weight:700}
+    .btn.gold{background:linear-gradient(180deg,#2a2a18,#1b1b10);border-color:#b4952d;color:#f6e9b9}
+    .btn:active{transform:translateY(1px)}
+
+    @media (max-width:880px){
+      :root{--per-view:1}
+      section.panel{grid-template-columns:1fr;min-height:auto}
+      .bubble{max-width:86%}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .panel,.panel .card,.bubble,.bubble.once{transition:none;animation:none}
+      .media img{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="strip" class="strip">
+
+      <!-- ПАНЕЛЬ 1: Тизер -->
+      <section class="panel full" data-label="Тизер">
+        <div class="card media" style="height:100%">
+          <img src="./img/BG.png" alt="Бухара и Хива во второй половине XIX века" loading="lazy" />
+          <div class="bubble narr top once" style="left:24px;max-width:620px" data-delay="200">
+            Вторая половина XIX – начало XX века: Бухарский эмират сохраняет внутреннее управление, но всё глубже вовлекается в экономику и коммуникации Российской империи. Важны налоги, ремёсла, торговля, железная дорога и школы. В финале — короткое сравнение с Хивой. Листайте →
+          </div>
+          <div class="bubble right hero once" style="right:24px;bottom:24px;max-width:460px" data-delay="640">
+            <h4>Ведущий</h4>Наша задача — увидеть, как традиционный эмират живёт в новых условиях: от бекств и хараджа до станции Новая Бухара и русско-туземных школ.
+          </div>
+        </div>
+      </section>
+
+      <!-- ПАНЕЛЬ 2: Бухара и торговые центры -->
+      <section class="panel" data-label="Бухара и торговые центры">
+        <div class="card media">
+          <img src="./img/K1.png" alt="Бухара конца XIX века" loading="lazy" />
+          <div class="bubble left hero once" style="left:18px;top:18px" data-delay="220">
+            <h4>Нарратор</h4>После укрепления влияния России Бухара остаётся формально самостоятельной, но включается в имперское экономическое пространство и транспортные коридоры.
+          </div>
+        </div>
+        <div class="card media">
+          <img src="./img/K2.png" alt="Крупные центры торговли эмирата" loading="lazy" />
+          <div class="bubble right small once" style="right:18px;bottom:18px" data-delay="420">
+            <h4>Подсказка</h4>Помимо столицы важны торговые узлы: Чарджоу, Китаб, Шахрисабз, Денау — через них идёт движение товаров и людей.
+          </div>
+        </div>
+      </section>
+
+      <!-- ПАНЕЛЬ 3: Социально-политическое устройство -->
+      <section class="panel" data-label="Социально-политическое положение">
+        <div class="card media">
+          <img src="./img/K3.png" alt="Бекства и городское управление" loading="lazy" />
+          <div class="bubble left hero once" style="left:18px;top:18px" data-delay="200">
+            <h4>Нарратор</h4>Структура власти — система бекств и городов. На местах правят беги, кушбеги и другие традиционные чиновники, отвечающие за хозяйство и порядок.
+          </div>
+        </div>
+        <div class="card media">
+          <img src="./img/K4.png" alt="Влияние имперской администрации" loading="lazy" />
+          <div class="bubble right small once" style="right:18px;bottom:18px" data-delay="380">
+            <h4>Комментарий</h4>Имперская администрация усиливает контроль над финансами и торговыми потоками. Противоречия между центром и местами ведут к локальным протестам дехкан.
+          </div>
+        </div>
+      </section>
+
+      <!-- ПАНЕЛЬ 4: Налоги и восстания -->
+      <section class="panel" data-label="Налоги и повинности">
+        <div class="card media">
+          <img src="./img/K5.png" alt="Сбор налогов с дехкан" loading="lazy" />
+          <div class="bubble left hero once" style="left:18px;top:18px" data-delay="220">
+            <h4>Сборщик налогов</h4>База экономики — сельское хозяйство. Налоговая нагрузка высока: после неурожая дехкан всё равно могут обязать доплатить харадж за прошлые годы.
+          </div>
+        </div>
+        <div class="card media">
+          <img src="./img/K6.png" alt="Протесты в Балджуване и Кулябе" loading="lazy" />
+          <div class="bubble right small once" style="right:18px;bottom:18px" data-delay="420">
+            <h4>Нарратор</h4>1885 год, Балджуван: требование «заплатить за все годы сразу» вызывает протест и жестокое подавление. 1888 год, Кулябский вилоят — новые волнения. Налоги становятся триггером социального напряжения.
+          </div>
+        </div>
+      </section>
+
+      <!-- ПАНЕЛЬ 5: Ремёсла Бухары -->
+      <section class="panel" data-label="Ремёсла">
+        <div class="card media">
+          <img src="./img/K7.png" alt="Ремесленные мастерские Бухары" loading="lazy" />
+          <div class="bubble left hero once" style="left:18px;top:18px" data-delay="200">
+            <h4>Мастер</h4>Развиваются ковроткачество, хлопчатобумажные ткани, кожевенное дело, златошвейные и чеканные изделия, красители и мыло — ремесло остаётся опорой экономики.
+          </div>
+        </div>
+        <div class="card media">
+          <img src="./img/K8.png" alt="Ковры, золото, керамика" loading="lazy" />
+          <div class="bubble right small once" style="right:18px;bottom:18px" data-delay="380">
+            <h4>Купец</h4>Бухарские ковры и изделия из золота и серебра ценятся и внутри эмирата, и за рубежом. Активно продаётся керамика. Но значительная часть доходов уходит на налоги — это тормозит расширение мастерских.
+          </div>
+        </div>
+      </section>
+
+      <!-- ПАНЕЛЬ 6: Торговля и железная дорога -->
+      <section class="panel" data-label="Торговля и железная дорога">
+        <div class="card media">
+          <img src="./img/K9.png" alt="Караваны и железная дорога" loading="lazy" />
+          <div class="bubble left hero once" style="left:18px;top:18px" data-delay="220">
+            <h4>Караван-баши</h4>Выгодное транзитное положение усиливает товарно-денежные отношения. 1888 год: через регион прокладывают железную дорогу, в 15 км от Бухары строят станцию Новая Бухара (Каган).
+          </div>
+        </div>
+        <div class="card media">
+          <img src="./img/K10.png" alt="Новая Бухара (Каган) и модернизация" loading="lazy" />
+          <div class="bubble right small once" style="right:18px;bottom:18px" data-delay="420">
+            <h4>Нарратор</h4>Эмират связывают с Ташкентом, Оренбургом и Москвой. Открываются отделение Госбанка, хлопкоочистительный завод, европейские гостиницы. Дом кушбеги первым получает телефонную связь с политагентом.
+          </div>
+        </div>
+      </section>
+
+      <!-- ПАНЕЛЬ 7: Образование -->
+      <section class="panel" data-label="Образование">
+        <div class="card media">
+          <img src="./img/K11.png" alt="Начальная школа и медресе" loading="lazy" />
+          <div class="bubble left hero once" style="left:18px;top:18px" data-delay="200">
+            <h4>Учитель</h4>Образование — двухступенчатое: начальная школа и медресе. Около 350 традиционных школ, где изучают арабскую грамоту, основы ислама и нравственные нормы. Материальная база — вакуфы и пожертвования.
+          </div>
+        </div>
+        <div class="card media">
+          <img src="./img/K12.png" alt="Русско-туземные школы и девичье обучение" loading="lazy" />
+          <div class="bubble right small once" style="right:18px;bottom:18px" data-delay="380">
+            <h4>Нарратор</h4>Девичье обучение чаще остаётся домашним. В городах появляются русско-туземные школы — первые шаги к соединению традиционного и нового образования.
+          </div>
+        </div>
+      </section>
+
+      <!-- ПАНЕЛЬ 8: Итоги по Бухаре -->
+      <section class="panel" data-label="Итоги темы">
+        <div class="card media">
+          <img src="./img/K13.png" alt="Традиционные институты и новая экономика" loading="lazy" />
+          <div class="bubble left narr once" style="left:18px;top:18px" data-delay="220">
+            Бухарский эмират сохраняет традиционные институты власти и ремесленную базу, но интегрируется в имперское пространство: растёт транзитная торговля, появляется железная дорога, финансовые и промышленные точки.
+          </div>
+        </div>
+        <div class="card media">
+          <img src="./img/K14.png" alt="Траектория модернизации под давлением" loading="lazy" />
+          <div class="bubble right small once" style="right:18px;bottom:18px" data-delay="420">
+            <h4>Комментарий</h4>Налоговая система и чиновничий гнёт порождают локальные восстания (Балджуван 1885, Куляб 1888). Модернизация идёт под давлением как внешних, так и внутренних факторов.
+          </div>
+        </div>
+      </section>
+
+      <!-- ПАНЕЛЬ 9: Хива и блиц -->
+      <section class="panel full" data-label="Хива и блиц">
+        <div class="card media" style="height:100%">
+          <img src="./img/BG.png" alt="Краткое сравнение с Хивинским ханством" loading="lazy" />
+          <div class="bubble narr top once" style="left:24px;max-width:620px" data-delay="250">
+            Кратко о Хивинском ханстве: после 1873 года растут налоги, усиливается специализация на хлопчатнике и домашнем ремесленном производстве. Активизируется торговля с Россией и соседями, растут города Хива, Янги-Ургенч, Кунград, Ташауз, Гурлен. Каракалпакские роды администрируются через бегларбеги, развивается декоративно-прикладное искусство.
+          </div>
+          <div class="bubble right hero once" style="right:24px;bottom:24px;max-width:520px" data-delay="650">
+            <h4>Блиц</h4>
+            1) Почему налоги в Бухаре становились причиной протестов дехкан?<br>
+            2) Как железная дорога и станция Новая Бухара (Каган) изменили торговлю и облик эмирата?<br>
+            3) Назовите одну общую черту в развитии Бухары и Хивы во второй половине XIX века (подсказка: налоги, хлопок, ремесло, торговля).
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="toolbar" role="toolbar" aria-label="Навигация по панелям">
+    <button class="btn" id="btnPrev" title="Предыдущая (←)">◀ Назад</button>
+    <button class="btn gold" id="btnNext" title="Следующая (→ / Space)">Дальше ▶</button>
+    <button class="btn" id="btnFS" title="Полноэкранный режим">⛶ Полноэкранный</button>
+  </div>
+
+  <script>
+    const strip = document.getElementById('strip');
+    const panels = [...strip.querySelectorAll('section.panel')];
+
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){
+          en.target.classList.add('inview');
+          en.target.querySelectorAll('.bubble.once').forEach((b,i)=>{
+            if(b.dataset.played) return;
+            const base = +(b.getAttribute('data-delay')||200) + i*120;
+            b.style.animationDelay = base + 'ms';
+            b.addEventListener('animationend', ()=>{ b.classList.remove('once'); b.dataset.played = '1'; }, {once:true});
+          });
+        }
+      });
+    },{threshold:.55, root: strip});
+    panels.forEach(p=> io.observe(p));
+
+    let current = 0;
+    function scrollToPanel(i){
+      const clamped = Math.max(0, Math.min(i, panels.length-1));
+      panels[clamped].scrollIntoView({behavior:'smooth', inline:'start', block:'nearest'});
+      current = clamped;
+    }
+    const next = ()=> scrollToPanel(current+1);
+    const prev = ()=> scrollToPanel(current-1);
+
+    document.addEventListener('keydown', (e) => {
+      const isSpace = e.key === ' ' || e.code === 'Space';
+      if (['ArrowRight','PageDown'].includes(e.key) || isSpace) { e.preventDefault(); next(); }
+      if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
+      if ((e.key || '').toLowerCase() === 'h') {
+        alert(`Подсказка:\n←/PageUp — назад\n→/Space/PageDown — дальше\nКнопки внизу — тоже работают.`);
+      }
+    });
+    document.getElementById('btnNext').onclick = next;
+    document.getElementById('btnPrev').onclick = prev;
+
+    const fsBtn = document.getElementById('btnFS');
+    function setFsLabel(){
+      fsBtn.textContent = document.fullscreenElement ? '⛶ Выйти из полноэкрана' : '⛶ Полноэкранный';
+    }
+    fsBtn.onclick = async ()=>{
+      try{
+        if(!document.fullscreenElement){
+          await document.documentElement.requestFullscreen();
+        }else{
+          await document.exitFullscreen();
+        }
+      }catch(e){ console.warn('Fullscreen error', e); }
+      setFsLabel();
+    };
+    document.addEventListener('fullscreenchange', setFsLabel);
+
+    window.addEventListener('load', ()=> scrollToPanel(0));
+  </script>
+</body>
+</html>
+
+
+
